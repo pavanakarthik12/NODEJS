@@ -1,0 +1,126 @@
+SET 5
+
+--------------------------------------------------
+5. Design an Index Page with Product Image, Name,
+   Price, and Add to Cart Button using Bootstrap
+--------------------------------------------------
+
+Question:
+Design an Index Page with product image, name,
+price, and Add to Cart button using Bootstrap Grid/Flex.
+
+Answer:
+
+index.html
+--------------------------------
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Product Page</title>
+
+    <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+</head>
+
+<body class="bg-light">
+
+    <div class="container mt-5">
+
+        <h2 class="text-center mb-4">Shopping Products</h2>
+
+        <div class="row">
+
+            <!-- Product 1 -->
+            <div class="col-md-4">
+
+                <div class="card shadow">
+
+                    <img src="https://via.placeholder.com/250"
+                    class="card-img-top"
+                    alt="Product">
+
+                    <div class="card-body text-center">
+
+                        <h5 class="card-title">Laptop</h5>
+
+                        <p class="card-text">Price: ₹50000</p>
+
+                        <button class="btn btn-primary">
+                            Add to Cart
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
+
+
+Output:
+--------------------------------
+A Bootstrap product page is displayed with:
+- Product Image
+- Product Name
+- Product Price
+- Add to Cart Button
+- Responsive Grid Layout
+
+
+--------------------------------------------------
+12. Create an XML file for a bookstore and validate it using DTD
+--------------------------------------------------
+
+Question:
+Create an XML file for a bookstore and validate it using DTD.
+
+Answer:
+
+bookstore.xml
+--------------------------------
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE bookstore SYSTEM "bookstore.dtd">
+
+<bookstore>
+
+    <book>
+        <title>Java Programming</title>
+        <author>James Gosling</author>
+        <price>500</price>
+    </book>
+
+    <book>
+        <title>Web Development</title>
+        <author>John Smith</author>
+        <price>350</price>
+    </book>
+
+</bookstore>
+
+
+bookstore.dtd
+--------------------------------
+<!ELEMENT bookstore (book+)>
+
+<!ELEMENT book (title, author, price)>
+
+<!ELEMENT title (#PCDATA)>
+
+<!ELEMENT author (#PCDATA)>
+
+<!ELEMENT price (#PCDATA)>
+
+
+Output:
+--------------------------------
+XML file is successfully validated using DTD.
+Book information is stored correctly.

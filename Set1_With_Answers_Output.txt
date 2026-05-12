@@ -1,0 +1,137 @@
+SET 1
+
+--------------------------------------------------
+1. Create a Login Page
+--------------------------------------------------
+
+Question:
+Create a simple Login Page using HTML.
+
+Answer:
+
+login.html
+--------------------------------
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login Page</title>
+</head>
+<body>
+
+    <h2>Login Form</h2>
+
+    <form action="login" method="post">
+
+        Username:
+        <input type="text" name="username"><br><br>
+
+        Password:
+        <input type="password" name="password"><br><br>
+
+        <input type="submit" value="Login">
+
+    </form>
+
+</body>
+</html>
+
+
+Output:
+--------------------------------
+A simple login form is displayed with:
+- Username field
+- Password field
+- Login button
+
+
+--------------------------------------------------
+2. Implement Session Tracking using Sessions
+--------------------------------------------------
+
+Question:
+Implement session tracking using HttpSession in Servlet.
+
+Answer:
+
+LoginServlet.java
+--------------------------------
+import java.io.*;
+import javax.servlet.*;
+import javax.servlet.http.*;
+
+public class LoginServlet extends HttpServlet {
+
+    protected void doPost(HttpServletRequest request,
+                          HttpServletResponse response)
+                          throws ServletException, IOException {
+
+        response.setContentType("text/html");
+
+        PrintWriter out = response.getWriter();
+
+        String user = request.getParameter("username");
+        String pass = request.getParameter("password");
+
+        if(user.equals("admin") && pass.equals("1234")) {
+
+            HttpSession session = request.getSession();
+
+            session.setAttribute("username", user);
+
+            out.println("<h2>Login Successful</h2>");
+            out.println("<a href='welcome'>Go to Welcome Page</a>");
+
+        } else {
+
+            out.println("<h2>Invalid Username or Password</h2>");
+
+        }
+    }
+}
+
+
+WelcomeServlet.java
+--------------------------------
+import java.io.*;
+import javax.servlet.*;
+import javax.servlet.http.*;
+
+public class WelcomeServlet extends HttpServlet {
+
+    protected void doGet(HttpServletRequest request,
+                         HttpServletResponse response)
+                         throws ServletException, IOException {
+
+        response.setContentType("text/html");
+
+        PrintWriter out = response.getWriter();
+
+        HttpSession session = request.getSession(false);
+
+        if(session != null) {
+
+            String user = (String) session.getAttribute("username");
+
+            out.println("<h2>Welcome " + user + "</h2>");
+            out.println("<p>Session Tracking Successful</p>");
+
+        } else {
+
+            out.println("<h2>No Active Session</h2>");
+
+        }
+    }
+}
+
+
+Output:
+--------------------------------
+If correct username and password are entered:
+
+Login Successful
+Go to Welcome Page
+
+After opening welcome page:
+
+Welcome admin
+Session Tracking Successful

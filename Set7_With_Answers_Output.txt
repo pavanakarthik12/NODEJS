@@ -1,0 +1,124 @@
+SET 7
+
+--------------------------------------------------
+7. Use JavaScript to Calculate the Total Bill
+   in a Shopping Cart Application
+--------------------------------------------------
+
+Question:
+Use JavaScript to calculate the total bill
+in a Shopping Cart application.
+
+Answer:
+
+shoppingcart.html
+--------------------------------
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Shopping Cart Bill</title>
+
+    <script>
+
+        function calculateBill() {
+
+            var price = document.getElementById("price").value;
+            var quantity = document.getElementById("quantity").value;
+
+            var total = price * quantity;
+
+            document.getElementById("result").innerHTML =
+                "Total Bill: ₹" + total;
+        }
+
+    </script>
+
+</head>
+
+<body>
+
+    <h2>Shopping Cart</h2>
+
+    Price:
+    <input type="number" id="price"><br><br>
+
+    Quantity:
+    <input type="number" id="quantity"><br><br>
+
+    <button onclick="calculateBill()">
+        Calculate Bill
+    </button>
+
+    <h3 id="result"></h3>
+
+</body>
+</html>
+
+
+Output:
+--------------------------------
+If:
+Price = 500
+Quantity = 2
+
+Then output:
+
+Total Bill: ₹1000
+
+
+--------------------------------------------------
+10. Write a Java Program to Update Records
+    in a MySQL Table
+--------------------------------------------------
+
+Question:
+Write a Java program to update records
+in a MySQL table.
+
+Answer:
+
+UpdateRecord.java
+--------------------------------
+import java.sql.*;
+
+public class UpdateRecord {
+
+    public static void main(String args[]) {
+
+        try {
+
+            Class.forName("com.mysql.cj.jdbc.Driver");
+
+            Connection con = DriverManager.getConnection(
+                "jdbc:mysql://localhost:3306/studentdb",
+                "root",
+                "password"
+            );
+
+            String query =
+            "UPDATE students SET name='Karthik' WHERE id=1";
+
+            Statement stmt = con.createStatement();
+
+            int rows = stmt.executeUpdate(query);
+
+            System.out.println(rows + " record updated");
+
+            con.close();
+
+        } catch(Exception e) {
+
+            System.out.println(e);
+
+        }
+    }
+}
+
+
+Output:
+--------------------------------
+1 record updated
+
+The selected record is updated successfully
+in the MySQL table.
